@@ -11,6 +11,10 @@
   animation: window-open var(--motion-fast) ease-out;
 }
 
+.window[hidden] {
+  display: none;
+}
+
 .window:focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-on-dark);
   outline-offset: 3px;
@@ -64,6 +68,7 @@
   flex: 1;
   overflow: auto;
   padding: var(--space-6);
+  container-type: inline-size;
 }
 
 @keyframes window-open {

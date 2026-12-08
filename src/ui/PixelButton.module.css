@@ -1,0 +1,33 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target-min);
+  padding: var(--space-1) var(--space-4);
+  border: var(--border-strong);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--font-size-title);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--color-pink);
+}
+
+.secondary {
+  background: var(--color-white);
+}
+
+.button:hover {
+  background: var(--selected-surface);
+}
+
+.button:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}

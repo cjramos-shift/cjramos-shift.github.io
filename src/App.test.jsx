@@ -1,20 +1,9 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import App from './App.jsx';
-import { setPortableViewport } from './test/viewport.js';
-
-function renderApp({ url = '/', isPortable = false } = {}) {
-  window.history.replaceState(null, '', url);
-  window.localStorage.setItem('vaporos.locale', 'pt-BR');
-  setPortableViewport(isPortable);
-  render(<App />);
-  return userEvent.setup();
-}
+import { renderApp, windowNamed } from './test/renderApp.jsx';
 
 const launcherList = () => screen.getByRole('navigation', { name: 'Programas da área de trabalho' });
 const launcher = (name) => within(launcherList()).getByRole('button', { name });
-const windowNamed = (name) => screen.getByRole('dialog', { name });
 
 describe('desktop shell', () => {
   it('opens "Sobre mim" first and lists every section as an icon (RF01, RF02)', () => {

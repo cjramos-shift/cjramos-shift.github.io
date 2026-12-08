@@ -1,0 +1,21 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-pink-soft);
+  border: var(--border-width) solid var(--color-ink);
+  color: var(--text-primary);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+}
+
+.detail {
+  font-weight: 400;
+}

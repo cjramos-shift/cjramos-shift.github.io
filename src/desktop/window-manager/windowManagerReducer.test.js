@@ -6,7 +6,12 @@ function applyActions(...actions) {
   return actions.reduce(windowManagerReducer, emptyWindowManagerState);
 }
 
-const open = (appId, isExclusive = false) => ({ type: windowActionTypes.openApp, appId, isExclusive });
+const open = (appId, isExclusive = false, launchOptions = null) => ({
+  type: windowActionTypes.openApp,
+  appId,
+  isExclusive,
+  launchOptions,
+});
 const close = (appId) => ({ type: windowActionTypes.closeApp, appId });
 const minimize = (appId) => ({ type: windowActionTypes.minimizeApp, appId });
 const focus = (appId) => ({ type: windowActionTypes.focusApp, appId });
@@ -55,6 +60,18 @@ describe('windowManagerReducer', () => {
   it('replaces the other windows when opening in exclusive (portable) mode (WM06)', () => {
     const state = applyActions(open('about'), open('skills'), open('projects', true));
     expect(openAppIds(state)).toEqual(['projects']);
+  });
+
+  it('restarts the content at a given view when launch options are passed', () => {
+    const opened = applyActions(open('projects'));
+    const launched = windowManagerReducer(opened, open('projects', false, { projectId: 'acervo' }));
+    expect(launched.openWindows[0].launchOptions).toEqual({ projectId: 'acervo' });
+    expect(launched.openWindows[0].launchKey).toBeGreaterThan(opened.openWindows[0].launchKey);
+  });
+
+  it('keeps the current view when an app is opened again without launch options', () => {
+    const launched = applyActions(open('projects', false, { projectId: 'acervo' }), open('projects'));
+    expect(launched.openWindows[0].launchOptions).toEqual({ projectId: 'acervo' });
   });
 
   it('moves a window', () => {

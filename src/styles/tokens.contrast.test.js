@@ -20,7 +20,14 @@ const allowedPairs = [
   { foreground: 'ink', background: 'amber', minimum: TEXT_MINIMUM },
   { foreground: 'cyan', background: 'night', minimum: TEXT_MINIMUM },
   { foreground: 'amber', background: 'night', minimum: TEXT_MINIMUM },
-  { foreground: 'blue', background: 'lavender', minimum: NON_TEXT_MINIMUM },
+  { foreground: 'blue', background: 'lavender', minimum: TEXT_MINIMUM },
+  // Phase 3 content: links, company names and meta text on cards, tags and open disclosures.
+  { foreground: 'blue', background: 'white', minimum: TEXT_MINIMUM },
+  { foreground: 'pink-deep', background: 'white', minimum: TEXT_MINIMUM },
+  { foreground: 'violet', background: 'white', minimum: TEXT_MINIMUM },
+  { foreground: 'violet', background: 'pink-soft', minimum: TEXT_MINIMUM },
+  { foreground: 'ink-muted', background: 'white', minimum: TEXT_MINIMUM },
+  { foreground: 'ink-muted', background: 'pink-soft', minimum: TEXT_MINIMUM },
 ];
 
 // Semantic roles actually used by components (resolved through var(--color-*)).
@@ -43,6 +50,7 @@ const forbiddenPairs = [
   { foreground: 'pink', background: 'lavender', minimum: TEXT_MINIMUM },
   { foreground: 'cyan', background: 'lavender', minimum: NON_TEXT_MINIMUM },
   { foreground: 'amber', background: 'lavender', minimum: NON_TEXT_MINIMUM },
+  { foreground: 'pink-deep', background: 'pink-soft', minimum: TEXT_MINIMUM },
 ];
 
 function readPalette() {

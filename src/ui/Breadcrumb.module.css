@@ -1,0 +1,19 @@
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-min);
+}
+
+.item + .item::before {
+  content: '›';
+  margin-inline: var(--space-2);
+}
+
+.item[aria-current] {
+  color: var(--text-primary);
+}

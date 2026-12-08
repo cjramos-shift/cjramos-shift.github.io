@@ -9,7 +9,8 @@ import styles from './Window.module.css';
 import WindowTitlebar from './WindowTitlebar.jsx';
 
 // §6.8: a non-modal dialog labelled by its title; Esc closes it.
-export default function Window({ app, windowState, isFocused }) {
+// isHidden: minimized (or behind the full-screen app) windows stay mounted, so their state (e.g. a draft) survives.
+export default function Window({ app, windowState, isFocused, isHidden }) {
   const { uiText } = useLocale();
   const isPortableMode = useIsPortableMode();
   const actions = useWindowActions(app.id);
@@ -23,7 +24,8 @@ export default function Window({ app, windowState, isFocused }) {
   const { Content } = app;
 
   function closeOnEscape(event) {
-    if (event.key !== 'Escape') return;
+    // Esc inside a text field must not throw away what the visitor typed.
+    if (event.key !== 'Escape' || isTextEntry(event.target)) return;
     event.stopPropagation();
     actions.close();
   }
@@ -36,6 +38,7 @@ export default function Window({ app, windowState, isFocused }) {
       aria-modal={isPortableMode}
       aria-labelledby={windowTitleId(app.id)}
       tabIndex={-1}
+      hidden={isHidden}
       className={joinClassNames(styles.window, isFocused && styles.focused, isPortableMode && styles.portable)}
       style={isPortableMode ? undefined : desktopPlacement(app, windowState)}
       onPointerDownCapture={actions.focus}
@@ -49,10 +52,14 @@ export default function Window({ app, windowState, isFocused }) {
         dragHandlers={dragHandlers}
       />
       <div className={styles.body}>
-        <Content />
+        <Content key={windowState.launchKey} launchOptions={windowState.launchOptions} />
       </div>
     </section>
   );
+}
+
+function isTextEntry(element) {
+  return ['INPUT', 'TEXTAREA', 'SELECT'].includes(element.tagName) || element.isContentEditable;
 }
 
 function desktopPlacement(app, windowState) {

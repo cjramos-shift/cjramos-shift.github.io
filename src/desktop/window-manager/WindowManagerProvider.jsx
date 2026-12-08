@@ -11,7 +11,8 @@ export default function WindowManagerProvider({ initialAppId, children }) {
 
   const actions = useMemo(
     () => ({
-      openApp: (appId, { isExclusive = false } = {}) => dispatch({ type: windowActionTypes.openApp, appId, isExclusive }),
+      openApp: (appId, { isExclusive = false, launchOptions = null } = {}) =>
+        dispatch({ type: windowActionTypes.openApp, appId, isExclusive, launchOptions }),
       closeApp: (appId) => dispatch({ type: windowActionTypes.closeApp, appId }),
       minimizeApp: (appId) => dispatch({ type: windowActionTypes.minimizeApp, appId }),
       focusApp: (appId) => dispatch({ type: windowActionTypes.focusApp, appId }),

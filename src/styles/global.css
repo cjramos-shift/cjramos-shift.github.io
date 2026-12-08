@@ -23,6 +23,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p {
   margin: 0;
 }
@@ -31,6 +32,17 @@ button,
 input,
 textarea {
   font: inherit;
+}
+
+/* Plain links (e.g. mailto) match ExternalLink; components with their own look (PixelButton) override this. */
+a {
+  color: var(--color-blue);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--color-pink-deep);
 }
 
 /* Visible focus everywhere; dark surfaces override the color with --focus-on-dark. */

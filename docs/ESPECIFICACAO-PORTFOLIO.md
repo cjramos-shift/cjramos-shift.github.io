@@ -3,12 +3,12 @@
 | Item | Valor |
 |---|---|
 | Documento | Especificação técnica e funcional |
-| Versão | **1.2** (todas as dúvidas respondidas · Fase 2 implementada — ver §12) |
+| Versão | **1.4** (todas as dúvidas respondidas · Fase 4 implementada — ver §12.7) |
 | Nome do projeto | **Portfólio "VaporOS"** (ND-01 ✅) |
 | Repositório / URL | `cjramos-shift.github.io` → **`https://cjramos-shift.github.io/`** (ID-01 = A) |
 | Pasta local | `D:\Repositorio\cjramos-shift.github.io` |
-| Data | 07/12/2026 |
-| Status | 🟢 **Fase 2 (shell do SO) entregue** (§12.5) — aguardando sua validação da navegação (desktop e celular) para iniciar a Fase 3 (conteúdo) |
+| Data | 08/12/2026 |
+| Status | 🟢 **Fase 4 (contato) entregue** (§12.7) — falta você publicar o Apps Script ([guia](CONTATO-APPS-SCRIPT.md)) para o teste de ponta a ponta (AC06); depois, Fase 5 (polimento) |
 | Stack | React **19.3.1** · Vite **8.4.1** · **JavaScript** · CSS Modules · GitHub Pages (todas aprovadas — §8) |
 | Ambiente verificado | Node.js **24.11.0** · npm **11.6.1** |
 
@@ -22,6 +22,8 @@
 | 1.0 | Primeira versão da especificação |
 | 1.1 | **(a)** Respostas ID-01 a ID-08 e premissas ND aplicadas · **(b)** **Currículo (PDF) passa a ser a fonte de verdade** do conteúdo: estágio, Pentaho, projeto **Tasy × Painel de Leitos**, competências com anos de experiência, **formação** e **idiomas** (§2) · **(c)** Site **bilíngue pt-BR/inglês** (ID-08 = B): nova decisão AD13, premissas **ND-16 a ND-23** · **(d)** Nova dúvida **ID-09** (telefone no PDF) · **(e)** Pasta renomeada para `cjramos-shift.github.io` · **(f)** **Fase 1 implementada** e **§12 Registro de implementação** |
 | 1.2 | **ND-16 a ND-23 aprovadas** ("pode seguir com todas as premissas adotadas") · **ID-09 = A** (PDF publicado como está, com telefone) · **Fase 2 implementada** (§12.5) |
+| 1.4 | Fase 3 aprovada ("Aprovado, siga") · **Fase 4 implementada** (§12.7) · novas premissas **ND-24 a ND-27** · §5.4 (assinatura do adaptador e local da URL), RNF07 e RNF08 atualizados |
+| 1.3 | Fase 2 aprovada ("Aprovado, siga") · **Fase 3 implementada** (§12.6) · §5.2 atualizada com os arquivos reais (`personalDetails.js`, `careerTimeline.js`, `projectCatalog.js`, `avatar.jpg`, componentes de `ui/`) |
 
 ### Como suas decisões alteraram a especificação
 
@@ -269,8 +271,8 @@ Sem barras ou porcentagens de "nível"; os anos do currículo já são a informa
 | RNF04 | **Desempenho**: JS inicial ≤ 120 KB gzip; papel de parede em CSS/SVG; fontes `woff2` com `font-display: swap`; Lighthouse ≥ **90** em Performance, Acessibilidade, Boas práticas e SEO (mobile) |
 | RNF05 | **Compatibilidade**: duas últimas versões de Chrome, Edge, Firefox e Safari (desktop e mobile); sem Internet Explorer |
 | RNF06 | **Hospedagem estática**: nada que exija servidor |
-| RNF07 | **Privacidade**: sem cookies e sem rastreamento. O único dado guardado no navegador é a **preferência de idioma** (`localStorage`, sem dado pessoal). O formulário envia apenas os campos visíveis; aviso de finalidade (LGPD) junto ao formulário |
-| RNF08 | **Segurança**: nenhum segredo no repositório; links externos com `noopener noreferrer`; sem `dangerouslySetInnerHTML`; Content-Security-Policy **só no build de produção** (Fase 5), liberando o Apps Script |
+| RNF07 | **Privacidade**: sem cookies e sem rastreamento. O único dado guardado no navegador é a **preferência de idioma** (`localStorage`, sem dado pessoal). O formulário envia apenas os campos visíveis, o idioma do site (não pessoal) e o campo-armadilha vazio; aviso de finalidade (LGPD) junto ao formulário |
+| RNF08 | **Segurança**: nenhum segredo no repositório; links externos com `noopener noreferrer`; sem `dangerouslySetInnerHTML`; Content-Security-Policy **só no build de produção** (Fase 5), liberando o Apps Script — `connect-src` precisa de `https://script.google.com` **e** `https://script.googleusercontent.com` (o POST é redirecionado para lá) |
 | RNF09 | **Manutenção**: alterar um texto, projeto ou link exige editar **só** `src/content/` (ou `src/i18n/` para rótulos) |
 | RNF10 | **Originalidade visual**: imagens, ícones e papel de parede criados para o projeto (CSS/SVG); as imagens de referência servem só de inspiração |
 
@@ -299,11 +301,14 @@ Sem barras ou porcentagens de "nível"; os anos do currículo já são a informa
 cjramos-shift.github.io/
 ├── .github/workflows/deploy.yml   ← lint + testes + build + publicação
 ├── .nvmrc                         ← versão do Node usada no CI
+├── .env.production                ← URL pública do Apps Script (VITE_CONTACT_ENDPOINT)
 ├── docs/ESPECIFICACAO-PORTFOLIO.md
+├── docs/CONTATO-APPS-SCRIPT.md     ← passo a passo para publicar o script
+├── docs/apps-script/Codigo.gs     ← código do Apps Script (não entra no build)
 ├── public/
 │   ├── fonts/                     ← woff2 auto-hospedadas + OFL.txt
-│   ├── files/curriculo-claudio-ramos.pdf   ← Fase 3 (após ID-09)
-│   ├── images/avatar.png          ← Fase 3 (ND-04)
+│   ├── files/curriculo-claudio-ramos.pdf   ← publicado como está (ID-09 = A)
+│   ├── images/avatar.jpg          ← avatar do GitHub, 256×256 (ND-04)
 │   ├── og-image.png               ← Fase 5
 │   └── favicon.svg
 ├── index.html                     ← meta tags, Open Graph, <noscript>
@@ -311,11 +316,12 @@ cjramos-shift.github.io/
     ├── main.jsx                   ← ponto de entrada
     ├── App.jsx                    ← raiz de composição (provedores + Desktop)
     ├── content/                   ← FONTE ÚNICA dos textos de conteúdo (AD2)
-    │   ├── pt-BR/ profile.js · experience.js · skills.js · projects.js
-    │   ├── en/    (mesmos arquivos, mesma estrutura — RC08)
-    │   └── contactChannels.js     ← e-mail/LinkedIn/GitHub (iguais nos dois idiomas)
+    │   ├── personalDetails.js · careerTimeline.js · projectCatalog.js  ← fatos iguais nos dois idiomas
+    │   ├── pt-BR/ profile.js · experience.js · skills.js · projects.js  ← textos, por id
+    │   └── en/    (mesmos arquivos, mesma estrutura — RC08)
     ├── i18n/                      ← idioma (AD13)
     │   ├── uiText.pt-BR.js · uiText.en.js   ← rótulos da interface
+    │   ├── localeResources.js · mergeTextsById.js ← junta fatos + textos de cada idioma
     │   ├── LocaleProvider.jsx · useLocale.js
     │   └── resolveInitialLocale.js           ← regra pura de RF19
     ├── desktop/                   ← o "sistema operacional" (lista completa de arquivos em §12.5)
@@ -325,8 +331,9 @@ cjramos-shift.github.io/
     │   └── hooks/                 ← useIsPortableMode, useSectionHashSync, useWindowFocusManagement, useWindowActions, useWindowDrag…
     ├── apps/                      ← conteúdo de cada janela
     │   ├── about/ · experience/ · skills/ · projects/ · resume/
-    │   └── contact/ ContactApp.jsx · ContactForm.jsx · contactFormValidation.js · sendContactMessage.js
-    ├── ui/                        ← PixelButton · PixelIcon · Disclosure · TechTag · ExternalLink · Breadcrumb
+    │   ├── shared/ appLayout.module.css · formatPeriod.js
+    │   └── contact/ ContactApp · ContactChannels · ContactForm · useContactForm · contactFormValidation · sendContactMessage · contactEndpoint · emailAppLink
+    ├── ui/                        ← PixelButton · PixelIcon · Disclosure · TagList · DetailList · RichText · ExternalLink · Breadcrumb · TextField
     └── styles/
         ├── tokens.css · fonts.css · global.css
         └── tokens.contrast.test.js ← verifica as combinações permitidas/proibidas (§6.4)
@@ -354,9 +361,9 @@ Ações: openApp · closeApp · minimizeApp · focusApp · moveWindow
 
 ### 5.4 Contato (Google Apps Script)
 
-- A interface depende só de `sendContactMessage({ name, email, subject, message })` → `Promise<{ ok, errorMessage? }>` (AD6).
+- A interface depende só de `sendContactMessage({ name, email, subject, message, locale, website })` → `Promise<{ ok, reason? }>` (AD6). `locale` é o idioma do site (dado não pessoal, gravado na planilha); `website` é o *honeypot*, sempre vazio para pessoas. A promessa nunca é rejeitada: rede, tempo esgotado (15 s), HTTP ≠ 2xx, resposta ilegível e `{ ok: false }` viram `{ ok: false, reason }`.
 - Envio como `text/plain` (requisição *simples*, sem *preflight* CORS, que o Apps Script não responde); **sem** `mode: "no-cors"` (a resposta precisa ser lida para os estados enviado/erro).
-- A URL do script fica em variável de build (`VITE_CONTACT_ENDPOINT`), não espalhada no código. Não é segredo (é pública por natureza), mas fica num só lugar.
+- A URL do script fica em variável de build (`VITE_CONTACT_ENDPOINT`), definida no arquivo versionado **`.env.production`** (ND-24). Não é segredo (é pública por natureza), mas fica num só lugar. Vazia → o formulário não é exibido (ND-25).
 - No script (Fase 4, com passo a passo para você publicar): valida os campos de novo, descarta *honeypot*, grava uma linha (data/hora, nome, e-mail, assunto, mensagem, idioma) e envia um e-mail de aviso para `cjramos96@protonmail.com`.
 
 | ID | Regra |
@@ -472,10 +479,15 @@ Ações: openApp · closeApp · minimizeApp · focusApp · moveWindow
 | `cyan` sobre `night` | 11.36:1 | ✅ AAA |
 | `amber` sobre `night` | 10.07:1 | ✅ AAA |
 | Foco `blue` sobre `lavender` | 6.27:1 | ✅ (≥ 3:1) |
+| `blue` sobre `lavender` e sobre branco (links) | 6.27:1 · 7.46:1 | ✅ AA (Fase 3) |
+| `pink-deep` sobre branco (link em foco do mouse) | 5.67:1 | ✅ AA (Fase 3) |
+| `violet` sobre branco · sobre `pink-soft` | 8.98:1 · 6.04:1 | ✅ AA (Fase 3) |
+| `ink-muted` sobre branco · sobre `pink-soft` | 9.67:1 · 6.50:1 | ✅ AAA (Fase 3) |
 | Branco sobre `pink` | 3.24:1 | ❌ **proibido** para texto |
 | `pink` sobre `lavender` | 2.72:1 | ❌ **proibido** para texto |
 | `cyan` sobre `lavender` | 1.34:1 | ❌ **proibido**, inclusive como foco |
 | `amber` sobre `lavender` | 1.52:1 | ❌ **proibido**, inclusive como foco |
+| `pink-deep` sobre `pink-soft` | 3.81:1 | ❌ **proibido** para texto (Fase 3) |
 
 Regras: **foco** em `ink`/`blue` sobre superfícies claras e `cyan` só sobre escuras; **texto sobre o papel de parede** sempre em etiqueta sólida `night`. Tudo isso é verificado pelo teste `tokens.contrast.test.js` (✅ desde a Fase 1).
 
@@ -566,9 +578,9 @@ Todas **aprovadas no ID-05** (07/12/2026). Instaladas com versão **exata** (`--
 | Fase | Entrega | Status |
 |---|---|---|
 | **1. Fundação** | Projeto Vite + React, tokens, fontes, lint, testes (incl. contraste), workflow de publicação, página provisória | ✅ Entregue (§12) |
-| **2. Shell do SO** | Papel de parede, ícones, janela genérica, gerenciador de janelas, barra de tarefas, menu Iniciar, **idioma**, modo portátil, hash, teclado/foco | ✅ Entregue (§12.5) — aguarda validação |
-| **3. Conteúdo** | Sobre mim, Experiência, Habilidades, Projetos, Currículo — pt-BR e inglês | ⏳ Após validação da Fase 2 |
-| **4. Contato** | Formulário, validação, adaptador, script do Apps Script com passo a passo, `mailto:` de reserva, aviso LGPD | — |
+| **2. Shell do SO** | Papel de parede, ícones, janela genérica, gerenciador de janelas, barra de tarefas, menu Iniciar, **idioma**, modo portátil, hash, teclado/foco | ✅ Entregue e aprovada (§12.5) |
+| **3. Conteúdo** | Sobre mim, Experiência, Habilidades, Projetos, Currículo — pt-BR e inglês | ✅ Entregue e aprovada (§12.6) |
+| **4. Contato** | Formulário, validação, adaptador, script do Apps Script com passo a passo, `mailto:` de reserva, aviso LGPD | ✅ Entregue (§12.7) — AC06 aguarda a publicação do script |
 | **5. Polimento** | Open Graph, `<noscript>`, 404, CSP no build, Lighthouse, navegadores, README final | — |
 
 ### 9.2 Critérios de aceite
@@ -667,6 +679,10 @@ No ID-03 o telefone ficou **fora** do site, mas o PDF que os visitantes vão bai
 | **ND-21** | Pré-visualização do LinkedIn e `<noscript>` | **Estáticos em pt-BR**, com uma linha em inglês (o GitHub Pages não gera páginas diferentes por idioma) |
 | **ND-22** | Currículo no modo inglês | Botão "Download résumé (Portuguese, PDF)"; um currículo em inglês fica como evolução (§11) |
 | **ND-23** | Nomes de empresas, cargos e projetos em inglês | Empresas e nomes próprios **não** são traduzidos (SMAR APD, Unimed SP Atende, CADIN, Tasy); cargos traduzidos ("Mid-level Full Stack Developer", "Mid-level Systems Analyst", "Junior Systems Analyst", "Web Development Intern"); "tributário" → "tax (public/private sector)" |
+| **ND-24** | Onde fica a URL do Apps Script | Arquivo **`.env.production` versionado** (a URL é pública de qualquer forma); builds local e do CI ficam iguais, sem configurar variável no GitHub |
+| **ND-25** | Formulário antes de o script existir | Sem URL configurada, a janela Contato mostra **só os canais diretos** e um aviso, em vez de um formulário que sempre falharia |
+| **ND-26** | Minimizar uma janela | A janela minimizada continua montada (apenas oculta): um rascunho no formulário — ou o projeto aberto — **não se perde** ao minimizar. Fechar continua descartando |
+| **ND-27** | Esc dentro de um campo de texto | **Não** fecha a janela (evita perder o que foi digitado); Esc fora dos campos continua fechando |
 
 ---
 
@@ -772,3 +788,79 @@ No ID-03 o telefone ficou **fora** do site, mas o PDF que os visitantes vão bai
 | Em telas baixas (ex.: 1280×600) o ícone "Contato" passava para uma segunda coluna e ficava **atrás da janela** | Ícones e janelas agora ficam **lado a lado**: a área das janelas começa depois da coluna de ícones, então uma janela nunca cobre um ícone; a coluna de ícones quebra em duas quando falta altura | ✅ 1280×600: os 6 ícones visíveis, nenhum coberto |
 | Janela arrastada até a borda criava **barras de rolagem** na página | A área das janelas recorta o que passa da borda (`overflow: hidden`); a largura da janela se ajusta à posição | ✅ 920×600 com 3 janelas: botão fechar sempre visível; página sem rolagem |
 | No celular, a tela inicial atrás da janela em tela cheia continuava **alcançável por Tab e leitor de tela** | Tela inicial fica `inert` enquanto há janela aberta; a janela passa a `aria-modal="true"` no modo portátil | ✅ teste automatizado (85º teste) |
+
+### 12.6 Fase 3 — Conteúdo (08/12/2026) ✅
+
+| Item | Arquivo(s) | Situação |
+|---|---|---|
+| Conteúdo (AD2, RC08) | Fatos iguais nos dois idiomas em `src/content/personalDetails.js`, `careerTimeline.js` e `projectCatalog.js`; textos por id em `src/content/{pt-BR,en}/` (`profile`, `experience`, `skills`, `projects`). `i18n/mergeTextsById.js` junta fatos e textos e **falha nos testes (e portanto no CI) se faltar tradução** de algum id | ✅ |
+| Texto rico sem HTML (RNF08) | Destaques do currículo como lista de trechos (`'texto'` ou `{ emphasis }`), renderizados por `ui/RichText.jsx` com `<strong>` — nenhum `dangerouslySetInnerHTML` | ✅ |
+| Componentes de UI | `src/ui/`: `PixelButton` (ação ou link, alvo ≥ 44 px), `TagList`, `DetailList`, `Disclosure` (`<details>` nativo), `ExternalLink` (nova aba, `noopener`, aviso para leitor de tela — RC06), `Breadcrumb`. Recebem texto por props; não importam conteúdo (AD1) | ✅ |
+| Abrir app numa vista (ex.: projeto) | Reducer: `openApp` aceita `launchOptions` (ex.: `{ projectId }`) e incrementa `launchKey`, que reinicia o conteúdo da janela já aberta; hook `desktop/hooks/useOpenApp.js` aplica a regra do modo portátil (WM06) | ✅ |
+| Sobre mim (RF08, RF09) | Avatar, nome, cargo, cidade → resumo → setores → ações (**Ver projetos**, **Baixar currículo**, **Contato**) → dados pessoais/contato e formação/idiomas recolhidos (divulgação progressiva) | ✅ |
+| Experiência (RF10) | Linha do tempo da mais recente para a mais antiga; só o emprego atual começa aberto; botão do projeto relacionado (SMAR → CADIN, Unimed → Tasy) abre **Projetos** direto no detalhe | ✅ |
+| Habilidades (RF11) | 6 grupos do currículo com anos de experiência onde o currículo informa | ✅ |
+| Projetos (RF12, ND-03) | Pastas **Profissionais** e **GitHub** → detalhe com caminho, voltar, período/empresa, selo "Em desenvolvimento", destaques, tecnologias, nota de IA (Acervo e Soturno — ND-05), links (repositório/demonstração) ou aviso de código da empresa. O foco vai para o título ao abrir e volta ao item da lista ao voltar | ✅ |
+| Currículo (RF13, ID-04) | Cartão do arquivo (108 KB, 12/2026), idioma do arquivo (português — informado também na interface em inglês), **Baixar PDF** (`download`) e **Abrir em nova aba** | ✅ |
+| Pular de um app para outro no celular (WM06, ND-20) | "Ver projetos", "Contato" e o projeto relacionado **substituem** a janela aberta; o Voltar do sistema refaz o caminho (Projetos → Sobre mim → tela inicial), como numa pilha de apps de celular | ✅ |
+| Contato | Continua com o aviso provisório até a Fase 4 | — |
+| Contraste (§6.4) | Novos pares verificados: links azuis e texto secundário sobre branco, violeta sobre rosa-claro. Novo par **proibido**: rosa-escuro sobre rosa-claro (3,8:1) — por isso o nome da empresa na Experiência usa violeta | ✅ |
+
+**Verificações**
+
+| Verificação | Resultado |
+|---|---|
+| `npm run lint` | ✅ sem erros (inclui a regra de dependência AD1) |
+| `npm test` | ✅ **115 testes** em 11 arquivos: **16 novos testes de fluxo do conteúdo** (pt-BR e inglês: Sobre mim, Experiência, Habilidades, Projetos, Currículo e o Voltar do celular entre apps), formatação de datas (3), junção fatos + textos (2), reducer (11, +2 para `launchOptions`), contraste (34) e os 13 testes de fluxo da Fase 2 |
+| `npm run build` | ✅ JS **85,0 KB gzip** (meta ≤ 120 KB) · CSS 4,2 KB gzip |
+| Navegador — desktop 1366×768 | ✅ Sobre mim, Experiência → projeto CADIN direto no detalhe, voltar para a lista com o foco no item, Projetos, Habilidades |
+| Navegador — celular 375×812 | ✅ Sobre mim, Habilidades e Currículo em tela cheia, botões empilhados, sem rolagem horizontal |
+
+**Ajustes feitos após a verificação no navegador**
+
+| Problema encontrado | Correção |
+|---|---|
+| Espaço excessivo acima dos subtítulos do detalhe do projeto | `h4` incluído no reset de margens (`global.css`) |
+| Ícone do arquivo no Currículo encolhia no celular | Ícone em contêiner que não encolhe |
+| Nome acessível saía colado ("…LeitosStatus…", "…PlenoSMAR APD…", "…atualEm desenvolvimento") | Espaços entre as partes nos itens de projeto, nos resumos da Experiência e no selo; testes agora conferem o nome exato |
+
+**Não verificado / observações**
+
+| Item | Detalhe |
+|---|---|
+| Textos | Vieram do currículo e das suas respostas; **revise a tradução em inglês** (cargos, setores e destaques) antes de divulgar |
+| Download do PDF | Atributo `download` e caminho verificados por teste e na árvore de acessibilidade; o download em si não foi disparado no navegador de teste |
+| Leitor de tela real, Safari/iOS e Firefox | Previstos na Fase 5 |
+
+### 12.7 Fase 4 — Contato (08/12/2026) ✅
+
+| Item | Arquivo(s) | Situação |
+|---|---|---|
+| Validação (RN-C01..C04) | `src/apps/contact/contactFormValidation.js`: funções puras que devolvem **códigos** de erro (o texto vem do idioma atual); limites exportados; tamanhos medidos após `trim`, igual ao contador e ao script | ✅ |
+| Adaptador (AD6, §5.4) | `sendContactMessage.js` + `contactEndpoint.js`: POST `text/plain` (sem *preflight*), sem `no-cors`, tempo limite de 15 s, `fetch` injetável para testes; nunca lança erro | ✅ |
+| Janela Contato (RF13, RF14) | `ContactApp` → `ContactChannels` (e-mail com **Copiar e-mail**, LinkedIn, GitHub) e `ContactForm` + `useContactForm`: erros por campo com `aria-invalid`/`aria-describedby`, foco no primeiro campo inválido, contador de caracteres, *honeypot* fora da tela e da árvore de acessibilidade, uma região `role="status"` para enviando/enviado/erro, bloqueio de 60 s após o envio (RN-C06), atalho `mailto:` com o texto preenchido em caso de erro (RN-C07), aviso LGPD | ✅ |
+| Componente de UI | `src/ui/TextField.jsx`: rótulo, campo (ou área de texto), dica e erro (marcado com "✕", não só por cor) | ✅ |
+| Gerenciador de janelas | Janela minimizada fica montada e oculta (ND-26); Esc em campo de texto não fecha a janela (ND-27) | ✅ |
+| Links | Cor de link (azul; rosa-escuro no *hover*) passou para `global.css`, valendo também para links `mailto:` | ✅ |
+| Apps Script | [`docs/apps-script/Codigo.gs`](apps-script/Codigo.gs): revalida os campos, descarta *honeypot*, grava data/hora, nome, e-mail, assunto, mensagem e idioma na aba **Mensagens** (com trava contra gravações simultâneas), **neutraliza fórmulas** (`= + - @`), envia o aviso para `cjramos96@protonmail.com` com *Responder para* = visitante e assunto em uma linha; função `authorizeAndTest` para autorizar e testar | ✅ (simulado localmente) |
+| Guia | [`docs/CONTATO-APPS-SCRIPT.md`](CONTATO-APPS-SCRIPT.md): planilha, script, autorização, implantação (*Executar como: Eu* · *Acesso: Qualquer pessoa*), `.env.production`, teste de ponta a ponta, **atualizar sem trocar a URL** (*Gerenciar implantações → Nova versão*), cota de ~100 e-mails/dia, LGPD | ✅ |
+| Placeholder | `AppContentPlaceholder` e o texto `placeholder` removidos (todas as janelas têm conteúdo) | ✅ |
+
+**Verificações**
+
+| Verificação | Resultado |
+|---|---|
+| `npm run lint` | ✅ sem erros |
+| `npm test` | ✅ **133 testes** em 14 arquivos: validação (4), adaptador (4: envio `text/plain`, falhas, tempo esgotado, sem URL) e **10 testes de fluxo do Contato** (canais e cópia do e-mail, cópia recusada, sem URL, erros e foco, contador, envio com campos aparados + idioma e bloqueio de 60 s, falha com texto mantido e `mailto:`, *honeypot*, troca de idioma mantendo o rascunho e traduzindo os erros, Esc no campo e minimizar mantendo o rascunho). O teste de 60 s rodou estável em execuções repetidas da suíte completa |
+| `npm run build` | ✅ JS **88,4 KB gzip** (meta ≤ 120 KB) · CSS 4,5 KB gzip |
+| Script (simulação em Node com serviços do Google falsos) | ✅ mensagem válida gravada, *honeypot* ignorado, e-mail inválido e JSON quebrado recusados, fórmula gravada como texto, assunto em uma linha, *Responder para* = visitante |
+| Navegador — desktop 1366×768 (build com URL fictícia) | ✅ erros por campo e foco em "Nome"; envio com falha de rede mostra o erro, **mantém o texto** e oferece "Abrir no aplicativo de e-mail" com assunto e corpo preenchidos; *honeypot* fora da árvore de acessibilidade |
+| Navegador — celular 375×812 (build normal, sem URL) | ✅ só canais diretos + aviso; sem rolagem horizontal |
+
+**Não verificado / passos seus**
+
+| Item | Detalhe |
+|---|---|
+| ⚠️ **AC06 — envio real** | Só pode ser verificado depois que você **publicar o script** e colocar a URL em `.env.production` ([guia](CONTATO-APPS-SCRIPT.md)). Até lá, o site publicado mostra apenas os canais diretos. Se quiser, me passe a URL `/exec` e eu faço o teste de ponta a ponta (linha na planilha + e-mail de aviso) |
+| Estado "enviado" no navegador | Coberto pelos testes automatizados; no navegador só foi possível ver o caminho de erro (sem script publicado) |
+| Leitor de tela real, Safari/iOS e Firefox | Previstos na Fase 5 |

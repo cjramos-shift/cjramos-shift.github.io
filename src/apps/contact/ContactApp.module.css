@@ -1,0 +1,60 @@
+.emailChannel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.copyFeedback {
+  font-size: var(--font-size-small);
+  font-weight: 700;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Off-screen, out of the tab order and of the accessibility tree: only bots fill it (RN-C05). */
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.privacy {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-white);
+  border-inline-start: 6px solid var(--color-violet);
+  font-size: var(--font-size-small);
+}
+
+.statusArea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.status-sending,
+.status-sent,
+.status-failed {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-strong);
+  font-weight: 700;
+}
+
+.status-sending {
+  background: var(--color-white);
+}
+
+.status-sent {
+  background: var(--selected-surface);
+  color: var(--selected-text);
+}
+
+.status-failed {
+  background: var(--color-pink-soft);
+}

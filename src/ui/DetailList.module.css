@@ -1,0 +1,27 @@
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 3fr;
+  gap: var(--space-1) var(--space-4);
+}
+
+.label {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.value {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 28rem) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

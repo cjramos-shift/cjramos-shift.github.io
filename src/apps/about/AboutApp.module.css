@@ -1,0 +1,24 @@
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.avatar {
+  flex: none;
+  border: var(--border-strong);
+  box-shadow: 4px 4px 0 var(--color-pink);
+  image-rendering: pixelated;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--font-size-heading);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.role {
+  color: var(--color-pink-deep);
+  font-weight: 700;
+}

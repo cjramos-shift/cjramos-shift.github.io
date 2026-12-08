@@ -19,7 +19,7 @@ export const emptyWindowManagerState = {
 export function windowManagerReducer(state, action) {
   switch (action.type) {
     case windowActionTypes.openApp:
-      return openApp(state, action.appId, action.isExclusive);
+      return openApp(state, action.appId, action.isExclusive, action.launchOptions);
     case windowActionTypes.closeApp:
       return closeApp(state, action.appId);
     case windowActionTypes.minimizeApp:
@@ -33,12 +33,16 @@ export function windowManagerReducer(state, action) {
   }
 }
 
-// WM01 + WM06: never duplicates a appWindow; in portable mode the opened app replaces the others.
-export function openApp(state, appId, isExclusive = false) {
+// WM01 + WM06: never duplicates a window; in portable mode the opened app replaces the others.
+// launchOptions (e.g. { projectId }) restart the app's content at a given view.
+export function openApp(state, appId, isExclusive = false, launchOptions = null) {
   const keptWindows = isExclusive ? state.openWindows.filter((appWindow) => appWindow.appId === appId) : state.openWindows;
   const isAlreadyOpen = keptWindows.some((appWindow) => appWindow.appId === appId);
   const openWindows = isAlreadyOpen ? keptWindows : [...keptWindows, createWindow(appId, keptWindows.length)];
-  return bringToFront({ ...state, openWindows }, appId);
+  const launchedWindows = launchOptions
+    ? updateWindow(openWindows, appId, { launchOptions, launchKey: state.focusSequence + 1 })
+    : openWindows;
+  return bringToFront({ ...state, openWindows: launchedWindows }, appId);
 }
 
 function focusApp(state, appId) {
@@ -66,7 +70,14 @@ function moveWindow(state, appId, position) {
 }
 
 function createWindow(appId, openWindowCount) {
-  return { appId, isMinimized: false, position: cascadePosition(openWindowCount), stackOrder: 0 };
+  return {
+    appId,
+    isMinimized: false,
+    position: cascadePosition(openWindowCount),
+    stackOrder: 0,
+    launchOptions: null,
+    launchKey: 0,
+  };
 }
 
 // WM02
@@ -81,7 +92,7 @@ function bringToFront(state, appId) {
   };
 }
 
-// WM03: focus moves to the next visible appWindow on top, if any.
+// WM03: focus moves to the next visible window on top, if any.
 function dismiss(state, appId) {
   if (state.focusedAppId !== appId) return { ...state, lastDismissedAppId: appId };
   return { ...state, focusedAppId: findTopVisibleAppId(state.openWindows), lastDismissedAppId: appId };

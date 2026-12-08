@@ -27,6 +27,12 @@ npm run preview # serve o build localmente
 Cada `push` na branch `main` executa lint → testes → build e publica no GitHub Pages
 (`.github/workflows/deploy.yml`). Se algum passo falhar, nada é publicado.
 
+## Formulário de contato
+
+O formulário envia para um Google Apps Script (planilha + e-mail de aviso). Para ativá-lo, siga
+[`docs/CONTATO-APPS-SCRIPT.md`](docs/CONTATO-APPS-SCRIPT.md) e coloque a URL `/exec` em `.env.production`.
+Sem a URL, a janela Contato mostra só os canais diretos.
+
 ## Fontes
 
 VT323 e Atkinson Hyperlegible, auto-hospedadas em `public/fonts/`, sob a SIL Open Font License 1.1
