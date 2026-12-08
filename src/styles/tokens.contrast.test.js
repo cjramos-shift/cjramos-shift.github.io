@@ -1,0 +1,92 @@
+// @vitest-environment node
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const TEXT_MINIMUM = 4.5;
+const NON_TEXT_MINIMUM = 3;
+
+const allowedPairs = [
+  { foreground: 'ink', background: 'lavender', minimum: TEXT_MINIMUM },
+  { foreground: 'ink-muted', background: 'lavender', minimum: TEXT_MINIMUM },
+  { foreground: 'white', background: 'blue', minimum: TEXT_MINIMUM },
+  { foreground: 'white', background: 'violet', minimum: TEXT_MINIMUM },
+  { foreground: 'white', background: 'night', minimum: TEXT_MINIMUM },
+  { foreground: 'ink', background: 'pink', minimum: TEXT_MINIMUM },
+  { foreground: 'pink-deep', background: 'lavender', minimum: TEXT_MINIMUM },
+  { foreground: 'ink', background: 'pink-soft', minimum: TEXT_MINIMUM },
+  { foreground: 'ink', background: 'amber', minimum: TEXT_MINIMUM },
+  { foreground: 'cyan', background: 'night', minimum: TEXT_MINIMUM },
+  { foreground: 'amber', background: 'night', minimum: TEXT_MINIMUM },
+  { foreground: 'blue', background: 'lavender', minimum: NON_TEXT_MINIMUM },
+];
+
+// Semantic roles actually used by components (resolved through var(--color-*)).
+const semanticRolePairs = [
+  { foreground: 'text-primary', background: 'surface-window', minimum: TEXT_MINIMUM },
+  { foreground: 'text-secondary', background: 'surface-window', minimum: TEXT_MINIMUM },
+  { foreground: 'titlebar-text', background: 'titlebar-background', minimum: TEXT_MINIMUM },
+  { foreground: 'text-on-dark', background: 'surface-dark', minimum: TEXT_MINIMUM },
+  { foreground: 'focus-on-light', background: 'surface-window', minimum: NON_TEXT_MINIMUM },
+  { foreground: 'focus-on-dark', background: 'surface-dark', minimum: NON_TEXT_MINIMUM },
+];
+
+const forbiddenPairs = [
+  { foreground: 'white', background: 'pink', minimum: TEXT_MINIMUM },
+  { foreground: 'pink', background: 'lavender', minimum: TEXT_MINIMUM },
+  { foreground: 'cyan', background: 'lavender', minimum: NON_TEXT_MINIMUM },
+  { foreground: 'amber', background: 'lavender', minimum: NON_TEXT_MINIMUM },
+];
+
+const tokensCss = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8');
+
+function readPalette() {
+  const palette = {};
+  for (const [, name, hex] of tokensCss.matchAll(/--color-([a-z-]+):\s*(#[0-9a-f]{6});/gi)) {
+    palette[name] = hex;
+  }
+  return palette;
+}
+
+function readSemanticRoles(palette) {
+  const roles = {};
+  for (const [, role, colorName] of tokensCss.matchAll(/--([a-z-]+):\s*var\(--color-([a-z-]+)\);/gi)) {
+    roles[role] = palette[colorName];
+  }
+  return roles;
+}
+
+function relativeLuminance(hex) {
+  const channels = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255);
+  const [red, green, blue] = channels.map((value) =>
+    value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4,
+  );
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+function contrastRatio(firstHex, secondHex) {
+  const [lighter, darker] = [relativeLuminance(firstHex), relativeLuminance(secondHex)].sort((a, b) => b - a);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+const palette = readPalette();
+const semanticRoles = readSemanticRoles(palette);
+const describePair = ({ foreground, background, minimum }) => `${foreground} on ${background} (min ${minimum}:1)`;
+
+describe('design token contrast (WCAG 2.x)', () => {
+  it.each(allowedPairs.map((pair) => [describePair(pair), pair]))('allows %s', (_, pair) => {
+    expect(contrastRatio(palette[pair.foreground], palette[pair.background])).toBeGreaterThanOrEqual(pair.minimum);
+  });
+
+  it.each(semanticRolePairs.map((pair) => [describePair(pair), pair]))('uses an accessible %s', (_, pair) => {
+    expect(contrastRatio(semanticRoles[pair.foreground], semanticRoles[pair.background])).toBeGreaterThanOrEqual(
+      pair.minimum,
+    );
+  });
+
+  it.each(forbiddenPairs.map((pair) => [describePair(pair), pair]))(
+    'keeps %s on the forbidden list because it fails',
+    (_, pair) => {
+      expect(contrastRatio(palette[pair.foreground], palette[pair.background])).toBeLessThan(pair.minimum);
+    },
+  );
+});

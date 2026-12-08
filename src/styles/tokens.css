@@ -1,0 +1,60 @@
+/* Design tokens: the only place where raw colors, sizes and timings live. */
+:root {
+  /* Palette (contrast verified in tokens.contrast.test.js) */
+  --color-night: #1b0b3a;
+  --color-violet: #5b21b6;
+  --color-blue: #2b3fd9;
+  --color-pink: #ff3ea5;
+  --color-pink-deep: #c2187a;
+  --color-pink-soft: #ffc2e6;
+  --color-cyan: #3fe0f0;
+  --color-amber: #ffb21f;
+  --color-lavender: #efe8ff;
+  --color-ink: #1a1033;
+  --color-ink-muted: #4a3d6b;
+  --color-white: #ffffff;
+
+  /* Semantic roles */
+  --surface-window: var(--color-lavender);
+  --surface-dark: var(--color-night);
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-ink-muted);
+  --text-on-dark: var(--color-white);
+  --titlebar-background: var(--color-blue);
+  --titlebar-text: var(--color-white);
+  --focus-on-light: var(--color-ink);
+  --focus-on-dark: var(--color-cyan);
+
+  /* Typography */
+  --font-display: 'VT323', ui-monospace, monospace;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-code: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-size-body: 1.0625rem; /* 17px */
+  --font-size-small: 0.9375rem;
+  --font-size-display-min: 1.25rem; /* VT323 is unreadable below 20px */
+  --font-size-title: 1.5rem;
+  --font-size-heading: 2rem;
+  --font-size-hero: clamp(2.5rem, 6vw, 3.5rem);
+  --line-height-body: 1.5;
+
+  /* Spacing (4px grid) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Shape */
+  --border-width: 2px;
+  --border-strong: var(--border-width) solid var(--color-ink);
+  --shadow-solid: 6px 6px 0 var(--color-ink);
+  --focus-ring-width: 3px;
+  --touch-target-min: 44px;
+
+  /* Layout */
+  --breakpoint-portable: 900px; /* documentation only: media queries cannot read variables */
+
+  /* Motion */
+  --motion-fast: 150ms;
+}
