@@ -3,12 +3,12 @@
 | Item | Valor |
 |---|---|
 | Documento | Especificação técnica e funcional |
-| Versão | **1.1** (dúvidas respondidas · Fase 1 implementada — ver §12) |
+| Versão | **1.2** (todas as dúvidas respondidas · Fase 2 implementada — ver §12) |
 | Nome do projeto | **Portfólio "VaporOS"** (ND-01 ✅) |
 | Repositório / URL | `cjramos-shift.github.io` → **`https://cjramos-shift.github.io/`** (ID-01 = A) |
 | Pasta local | `D:\Repositorio\cjramos-shift.github.io` |
 | Data | 07/12/2026 |
-| Status | 🟢 **Fase 1 (fundação) entregue** — ver §12. Antes da **Fase 2** preciso da confirmação das premissas novas **ND-16 a ND-23** (consequências do site bilíngue). O **ID-09** (telefone no PDF) só bloqueia a Fase 3 |
+| Status | 🟢 **Fase 2 (shell do SO) entregue** (§12.5) — aguardando sua validação da navegação (desktop e celular) para iniciar a Fase 3 (conteúdo) |
 | Stack | React **19.3.1** · Vite **8.4.1** · **JavaScript** · CSS Modules · GitHub Pages (todas aprovadas — §8) |
 | Ambiente verificado | Node.js **24.11.0** · npm **11.6.1** |
 
@@ -21,6 +21,7 @@
 |---|---|
 | 1.0 | Primeira versão da especificação |
 | 1.1 | **(a)** Respostas ID-01 a ID-08 e premissas ND aplicadas · **(b)** **Currículo (PDF) passa a ser a fonte de verdade** do conteúdo: estágio, Pentaho, projeto **Tasy × Painel de Leitos**, competências com anos de experiência, **formação** e **idiomas** (§2) · **(c)** Site **bilíngue pt-BR/inglês** (ID-08 = B): nova decisão AD13, premissas **ND-16 a ND-23** · **(d)** Nova dúvida **ID-09** (telefone no PDF) · **(e)** Pasta renomeada para `cjramos-shift.github.io` · **(f)** **Fase 1 implementada** e **§12 Registro de implementação** |
+| 1.2 | **ND-16 a ND-23 aprovadas** ("pode seguir com todas as premissas adotadas") · **ID-09 = A** (PDF publicado como está, com telefone) · **Fase 2 implementada** (§12.5) |
 
 ### Como suas decisões alteraram a especificação
 
@@ -29,7 +30,9 @@
 | **ID-01 = A** (site de usuário) | Repositório `cjramos-shift.github.io`, `base: '/'` no Vite, pasta local renomeada |
 | **ID-02 = A** (Apps Script + planilha) | Adaptador `sendContactMessage` para Apps Script com envio `text/plain` (§5.4); passo a passo do script entra na Fase 4 |
 | **ID-03** (dados) | E-mail `cjramos96@protonmail.com`, Araraquara – SP, híbrido e remoto, LinkedIn e GitHub (§2.1). **Telefone não aparece no site** |
-| **ID-04** (currículo) | PDF recebido; só pt-BR; nome `curriculo-claudio-ramos.pdf`. O PDF **contém o telefone** → **ID-09** |
+| **ID-04** (currículo) | PDF recebido; só pt-BR; nome `curriculo-claudio-ramos.pdf` |
+| **ID-09 = A** | O PDF é publicado **como está** (com telefone), por sua decisão; o site continua sem exibir o telefone |
+| **ND-16 a ND-23** | Aprovadas: i18n sem biblioteca (AD13), tradução minha com sua revisão, teste de paridade, idioma inicial, **seções na URL em inglês** (`#about`…), Open Graph em pt-BR, botão do currículo em inglês indicando PDF em português, nomes próprios não traduzidos |
 | **ID-05** (5a–5e) | Todas as dependências aprovadas; **JavaScript**; VT323 + Atkinson Hyperlegible auto-hospedadas (§8) |
 | **ID-06** (ReparaTudo) | **Destacado com link para o repositório**, por sua decisão (projeto pessoal, nunca comercializado). Limpeza do repositório permanece só como recomendação (§11) |
 | **ID-07** (CADIN) | Publicação autorizada; stack **C# .NET + SQL Server**; texto qualitativo (sem métrica) |
@@ -315,11 +318,11 @@ cjramos-shift.github.io/
     │   ├── uiText.pt-BR.js · uiText.en.js   ← rótulos da interface
     │   ├── LocaleProvider.jsx · useLocale.js
     │   └── resolveInitialLocale.js           ← regra pura de RF19
-    ├── desktop/                   ← o "sistema operacional"
-    │   ├── appRegistry.js
-    │   ├── window-manager/ windowManagerReducer.js · WindowManagerProvider.jsx · useWindowManager.js
-    │   ├── components/            ← Desktop, DesktopIcon, Window, Taskbar, StartMenu, LanguageSwitch, Clock, Wallpaper
-    │   └── hooks/                 ← useIsPortableMode, useHashSection, useWindowDrag
+    ├── desktop/                   ← o "sistema operacional" (lista completa de arquivos em §12.5)
+    │   ├── appRegistry.js · sectionHash.js · sectionHistory.js · domFocus.js
+    │   ├── window-manager/ windowManagerReducer.js · windowPosition.js · WindowManagerProvider.jsx · useWindowManager.js
+    │   ├── components/            ← DesktopShell, DesktopLayout, PortableLayout, LauncherList, DesktopIcon, Window, Taskbar, StartMenu, LanguageSwitch, Clock, Wallpaper…
+    │   └── hooks/                 ← useIsPortableMode, useSectionHashSync, useWindowFocusManagement, useWindowActions, useWindowDrag…
     ├── apps/                      ← conteúdo de cada janela
     │   ├── about/ · experience/ · skills/ · projects/ · resume/
     │   └── contact/ ContactApp.jsx · ContactForm.jsx · contactFormValidation.js · sendContactMessage.js
@@ -388,7 +391,7 @@ Ações: openApp · closeApp · minimizeApp · focusApp · moveWindow
 | AD10 | Detalhe do projeto dentro da janela | ✅ Aprovada |
 | AD11 | GitHub Actions oficiais | ✅ Aprovada |
 | AD12 | Registro único de apps | ✅ Aprovada |
-| **AD13** | **i18n sem biblioteca**: um `LocaleProvider` (Context) expõe o idioma atual, `setLocale` e o conteúdo/rótulos do idioma; cada idioma é um módulo com **a mesma estrutura**. Motivo: dois idiomas e textos estáticos não justificam `react-i18next`/`react-intl` (KISS); sem pluralização complexa | ⏳ ND-16 |
+| **AD13** | **i18n sem biblioteca**: um `LocaleProvider` (Context) expõe o idioma atual, `setLocale` e o conteúdo/rótulos do idioma; cada idioma é um módulo com **a mesma estrutura**. Motivo: dois idiomas e textos estáticos não justificam `react-i18next`/`react-intl` (KISS); sem pluralização complexa | ✅ Aprovada (ND-16) |
 
 ---
 
@@ -563,8 +566,8 @@ Todas **aprovadas no ID-05** (07/12/2026). Instaladas com versão **exata** (`--
 | Fase | Entrega | Status |
 |---|---|---|
 | **1. Fundação** | Projeto Vite + React, tokens, fontes, lint, testes (incl. contraste), workflow de publicação, página provisória | ✅ Entregue (§12) |
-| **2. Shell do SO** | Papel de parede, ícones, janela genérica, gerenciador de janelas, barra de tarefas, menu Iniciar, **idioma**, modo portátil, hash, teclado/foco | ⏳ Aguarda ND-16 a ND-23 |
-| **3. Conteúdo** | Sobre mim, Experiência, Habilidades, Projetos, Currículo — pt-BR e inglês | ⏳ Aguarda ID-09 |
+| **2. Shell do SO** | Papel de parede, ícones, janela genérica, gerenciador de janelas, barra de tarefas, menu Iniciar, **idioma**, modo portátil, hash, teclado/foco | ✅ Entregue (§12.5) — aguarda validação |
+| **3. Conteúdo** | Sobre mim, Experiência, Habilidades, Projetos, Currículo — pt-BR e inglês | ⏳ Após validação da Fase 2 |
 | **4. Contato** | Formulário, validação, adaptador, script do Apps Script com passo a passo, `mailto:` de reserva, aviso LGPD | — |
 | **5. Polimento** | Open Graph, `<noscript>`, 404, CSP no build, Lighthouse, navegadores, README final | — |
 
@@ -598,7 +601,7 @@ Todas **aprovadas no ID-05** (07/12/2026). Instaladas com versão **exata** (`--
 | R5 | Visual "exagerado" | Efeitos só no papel de parede; validação na Fase 2 |
 | R6 | Textos em inglês desatualizados em relação ao pt-BR | Teste de paridade (RC08); revisão sua na Fase 3 |
 | R7 | Recarregar em rota inexistente dá 404 | Hash (AD3) + página 404 (RF18) |
-| R8 | Repositório ainda não existe no GitHub | Passos na §12.4; até lá o CI não pôde ser verificado |
+| R8 | ~~Repositório ainda não existe no GitHub~~ | ✅ Resolvido: repositório criado e publicação funcionando |
 
 ---
 
@@ -616,18 +619,19 @@ Todas **aprovadas no ID-05** (07/12/2026). Instaladas com versão **exata** (`--
 | ID-06 | ReparaTudo | ✅ Destacar com link (projeto pessoal, nunca comercializado) |
 | ID-07 | CADIN | ✅ 7a confirmo · 7b C# .NET + SQL Server · 7c sem métrica |
 | ID-08 | Idioma | ✅ **B** — pt-BR + inglês |
-| **ID-09** | **Telefone no PDF do currículo** | ⏳ **Aguardando** (bloqueia só a Fase 3) |
+| ID-09 | Telefone no PDF | ✅ **A** — publicar como está |
 
 ---
 
-**ID-09 — Telefone no PDF do currículo** ⏳
+**ID-09 — Telefone no PDF do currículo** ✅
 
 No ID-03 o telefone ficou **fora** do site, mas o PDF que os visitantes vão baixar traz o seu número de celular no cabeçalho. Como o arquivo será público (qualquer pessoa, e também buscadores, podem baixá-lo), preciso saber:
 
 - **A) Publicar o PDF como está** — é comum currículos trazerem telefone; recrutadores costumam usá-lo.
 - **B) Você me envia uma versão sem o telefone** para o site (o contato fica por e-mail, LinkedIn e formulário) *(recomendada, coerente com o ID-03)*.
 
-**Sua resposta:** `____`
+**Sua resposta:** `A` — "o telefone pode ficar exposto no momento"
+**➡ Aplicado:** o PDF vai para `public/files/` sem alterações (Fase 3); o site continua sem exibir o telefone (ID-03).
 
 ### 10.2 🟡 Não impeditivas
 
@@ -651,7 +655,7 @@ No ID-03 o telefone ficou **fora** do site, mas o PDF que os visitantes vão bai
 | ND-14 | README | ✅ |
 | ND-15 | Navegadores | ✅ |
 
-**Novas — consequências do site bilíngue e do currículo (confirmar antes da Fase 2)**
+**Novas — consequências do site bilíngue e do currículo** ✅ todas aprovadas em 07/12/2026
 
 | ID | Dúvida | Premissa adotada |
 |---|---|---|
@@ -716,8 +720,8 @@ No ID-03 o telefone ficou **fora** do site, mas o PDF que os visitantes vão bai
 | Item | Detalhe |
 |---|---|
 | ⚠️ Versão do Node local | O `jsdom` 31.0.1 declara exigir Node **≥ 24.15**; esta máquina tem **24.11.0** (aviso `EBADENGINE` na instalação). O jsdom carregou normalmente num teste manual e os testes passaram, mas **recomendo atualizar o Node local para a 24.x mais recente** (já havia uma atualização pendente no projeto Meu Lar). O CI não é afetado: usa a última 24.x |
-| Workflow do GitHub Actions | **Não executado**: o repositório ainda não existe no GitHub (passos em 12.4) |
-| URL pública | Não verificada pelo mesmo motivo |
+| Workflow do GitHub Actions | ✅ **Verificado depois** (07/12/2026): você criou o repositório e enviou o commit "Primeiro commit"; a execução terminou com sucesso |
+| URL pública | ✅ `https://cjramos-shift.github.io/` respondendo (HTTP 200) com a página da Fase 1 |
 | `@vitejs/plugin-react` | Declara dependências opcionais (`babel-plugin-react-compiler`, `@rolldown/plugin-babel`) que **não** foram instaladas — não são necessárias |
 
 ### 12.4 Passos seus para publicar
@@ -726,3 +730,45 @@ No ID-03 o telefone ficou **fora** do site, mas o PDF que os visitantes vão bai
 2. Em *Settings → Pages → Build and deployment → Source*, escolher **GitHub Actions** (antes do primeiro envio).
 3. Enviar o código (eu faço o primeiro commit e o `push` se você autorizar).
 4. Conferir a execução em *Actions* e abrir `https://cjramos-shift.github.io/`. Se o código tiver sido enviado antes do passo 2, a primeira execução falha em `configure-pages`: basta ajustar a fonte e usar *Actions → Deploy to GitHub Pages → Run workflow*.
+
+### 12.5 Fase 2 — Shell do SO (07/12/2026) ✅
+
+| Item | Arquivo(s) | Situação |
+|---|---|---|
+| Idiomas (AD13) | `src/i18n/`: `locales.js` (opções e normalização), `resolveInitialLocale.js` (regra pura de RF19), `localePreference.js` (`localStorage` + `?lang=`), `uiText.pt-BR.js` / `uiText.en.js`, `localeResources.js`, `LocaleProvider.jsx` + `useLocale.js`. Troca de idioma atualiza `<html lang>` e o título da aba sem recarregar | ✅ |
+| Conteúdo inicial | `src/content/personalDetails.js` (dados neutros do ID-03) e `src/content/{pt-BR,en}/profile.js` (cargo) — o restante entra na Fase 3 | ✅ |
+| Gerenciador de janelas | `src/desktop/window-manager/`: reducer puro com WM01–WM07, posição em cascata e limite de arraste (`windowPosition.js`), Provider + hook | ✅ |
+| Registro de apps (AD12) | `src/desktop/appRegistry.js`: id, ícone, largura preferida e conteúdo. Por enquanto todos usam `AppContentPlaceholder` (aviso "conteúdo na próxima etapa") | ✅ |
+| Links de seção (RF16, ND-20) | `sectionHash.js` (puro), `sectionHistory.js` e `useSectionHashSync.js`: desktop usa `replaceState`; modo portátil empilha uma entrada por janela e o Voltar do sistema fecha a janela | ✅ |
+| Foco (§6.8) | `useWindowFocusManagement.js` + `domFocus.js`: janela aberta/restaurada recebe o foco; ao fechar a última, o foco volta ao ícone; a janela inicial não rouba o foco no carregamento | ✅ |
+| Componentes | `src/desktop/components/`: `DesktopShell`, `DesktopLayout`, `PortableLayout`, `LauncherList` (setas do teclado), `DesktopIcon`, `WindowsLayer`, `Window` (diálogo não modal, Esc fecha), `WindowTitlebar`, `TitlebarButton` (alvo de 44 px), `Taskbar`, `TaskbarWindowButtons`, `StartMenu` (Esc, clique fora), `LanguageSwitch`, `Clock`, `Wallpaper`, `SkipToContentButton` | ✅ |
+| Ícones | `src/ui/pixelIcons.js` + `PixelIcon.jsx`: 6 ícones de app 16×16 e 4 de controle 8×8, todos originais | ✅ |
+| Papel de parede (ND-10) | CSS + SVG próprios: céu em gradiente, sol com faixas, grade em perspectiva, duas palmeiras, scanlines só no fundo | ✅ |
+| Tokens | Novos papéis: barra de título inativa, superfícies de controle e de seleção, alturas (barra de título 48 px, barra de tarefas 56 px), camadas, cores dos efeitos do papel de parede | ✅ |
+| Página provisória da Fase 1 | Removida | ✅ |
+
+**Verificações**
+
+| Verificação | Resultado |
+|---|---|
+| `npm run lint` | ✅ sem erros (inclui a regra de dependência AD1) |
+| `npm test` | ✅ **85 testes** em 8 arquivos (84 + o teste de `inert` no celular): reducer (9), posição (4), links de seção (3), idioma inicial (6), **paridade pt-BR/inglês** (2), ícones (21), contraste (27, agora incluindo barra de título ativa/inativa, controles e seleção) e **12 testes de fluxo** com Testing Library (abrir/fechar/minimizar, instância única, Esc + retorno do foco ao ícone, menu Iniciar, setas, troca de idioma, `?lang=en`, link `#contact`, modo portátil e Voltar do sistema) |
+| `npm run build` | ✅ JS **75,3 KB gzip** (meta ≤ 120 KB) · CSS 3,1 KB gzip |
+| Navegador — desktop 1366×768 | ✅ papel de parede, ícones, janelas em cascata, **arraste**, menu Iniciar, barra de tarefas, relógio, inglês via `?lang=en`, foco visível ao navegar com Tab |
+| Navegador — celular 375×812 | ✅ "Sobre mim" abre em tela cheia; Voltar leva à tela inicial (nome e cargo fixos no topo, grade de apps, seletor PT/EN); **sem rolagem horizontal** |
+
+**Não verificado / observações**
+
+| Item | Detalhe |
+|---|---|
+| Leitor de tela real (NVDA/VoiceOver) | Não testado; a estrutura (diálogos rotulados, botões com nome, `aria-pressed`, `aria-expanded`) foi verificada pela árvore de acessibilidade e pelos testes |
+| Safari / iOS e Firefox | Não testados nesta fase (previstos na Fase 5) |
+| Teste de contraste | Lê `tokens.css` com `node:fs` a partir da raiz do projeto (o `URL` do jsdom não funciona com `node:fs`) |
+
+**Ajustes feitos após a primeira verificação no navegador**
+
+| Problema encontrado | Correção | Verificado |
+|---|---|---|
+| Em telas baixas (ex.: 1280×600) o ícone "Contato" passava para uma segunda coluna e ficava **atrás da janela** | Ícones e janelas agora ficam **lado a lado**: a área das janelas começa depois da coluna de ícones, então uma janela nunca cobre um ícone; a coluna de ícones quebra em duas quando falta altura | ✅ 1280×600: os 6 ícones visíveis, nenhum coberto |
+| Janela arrastada até a borda criava **barras de rolagem** na página | A área das janelas recorta o que passa da borda (`overflow: hidden`); a largura da janela se ajusta à posição | ✅ 920×600 com 3 janelas: botão fechar sempre visível; página sem rolagem |
+| No celular, a tela inicial atrás da janela em tela cheia continuava **alcançável por Tab e leitor de tela** | Tela inicial fica `inert` enquanto há janela aberta; a janela passa a `aria-modal="true"` no modo portátil | ✅ teste automatizado (85º teste) |

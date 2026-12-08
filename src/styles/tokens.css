@@ -21,7 +21,12 @@
   --text-secondary: var(--color-ink-muted);
   --text-on-dark: var(--color-white);
   --titlebar-background: var(--color-blue);
+  --titlebar-background-inactive: var(--color-ink-muted);
   --titlebar-text: var(--color-white);
+  --control-surface: var(--color-lavender);
+  --control-text: var(--color-ink);
+  --selected-surface: var(--color-amber);
+  --selected-text: var(--color-ink);
   --focus-on-light: var(--color-ink);
   --focus-on-dark: var(--color-cyan);
 
@@ -54,6 +59,22 @@
 
   /* Layout */
   --breakpoint-portable: 900px; /* documentation only: media queries cannot read variables */
+  --titlebar-height: 3rem; /* keep in sync with TITLEBAR_HEIGHT in windowPosition.js */
+  --titlebar-button-face: 1.75rem;
+  --taskbar-height: 3.5rem;
+  --launcher-width: 7rem;
+  --launcher-icon-size: 48px;
+  --start-menu-width: 18rem;
+
+  /* Layers */
+  --layer-portable-window: 100;
+  --layer-taskbar: 200;
+  --layer-start-menu: 300;
+  --layer-skip-link: 400;
+
+  /* Wallpaper effects */
+  --scanline-color: rgb(27 11 58 / 0.22);
+  --grid-line-color: rgb(63 224 240 / 0.55);
 
   /* Motion */
   --motion-fast: 150ms;

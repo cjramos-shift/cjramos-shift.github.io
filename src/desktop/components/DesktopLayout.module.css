@@ -1,0 +1,16 @@
+.desktop {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Icons and windows sit side by side, so a window can never hide an icon.
+   isolation keeps window z-indexes below the taskbar and Start menu. */
+.workspace {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+}

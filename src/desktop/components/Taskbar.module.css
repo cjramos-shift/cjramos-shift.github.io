@@ -1,0 +1,51 @@
+.taskbar {
+  position: relative;
+  z-index: var(--layer-taskbar);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--taskbar-height);
+  padding: var(--space-1);
+  background: var(--surface-dark);
+  border-top: var(--border-width) solid var(--color-pink);
+}
+
+.windowButtons {
+  display: flex;
+  flex: 1;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.windowButton {
+  min-width: 8rem;
+  min-height: var(--touch-target-min);
+  padding-inline: var(--space-3);
+  border: var(--border-width) solid var(--text-on-dark);
+  background: transparent;
+  color: var(--text-on-dark);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-min);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.windowButton[aria-pressed='true'] {
+  background: var(--selected-surface);
+  color: var(--selected-text);
+}
+
+.windowButton:focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+.systemName {
+  color: var(--color-cyan);
+  font-family: var(--font-display);
+  font-size: var(--font-size-title);
+}

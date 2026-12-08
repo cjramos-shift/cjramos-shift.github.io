@@ -1,0 +1,86 @@
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-night);
+}
+
+.sky {
+  position: absolute;
+  inset: 0 0 38% 0;
+  background: linear-gradient(
+    180deg,
+    var(--color-night) 0%,
+    var(--color-violet) 45%,
+    var(--color-pink-deep) 80%,
+    var(--color-pink) 100%
+  );
+}
+
+/* Sun with the classic horizontal cuts on its lower half. */
+.sun {
+  position: absolute;
+  left: 58%;
+  bottom: 38%;
+  width: min(42vmin, 22rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--color-amber) 0%, var(--color-pink) 100%);
+  transform: translate(-50%, 50%);
+  clip-path: inset(0 0 50% 0);
+  mask-image: linear-gradient(
+    180deg,
+    var(--color-ink) 0 30%,
+    transparent 30% 33%,
+    var(--color-ink) 33% 38%,
+    transparent 38% 41.5%,
+    var(--color-ink) 41.5% 45%,
+    transparent 45% 49%,
+    var(--color-ink) 49%
+  );
+}
+
+.floor {
+  position: absolute;
+  top: 62%;
+  left: -50%;
+  width: 200%;
+  height: 80%;
+  background-color: var(--color-night);
+  background-image:
+    linear-gradient(var(--grid-line-color) 2px, transparent 2px),
+    linear-gradient(90deg, var(--grid-line-color) 2px, transparent 2px);
+  background-size: 64px 64px;
+  transform: perspective(260px) rotateX(58deg);
+  transform-origin: top center;
+  border-top: var(--border-width) solid var(--color-cyan);
+}
+
+.palmLeft,
+.palmRight {
+  position: absolute;
+  bottom: 30%;
+  height: min(52vh, 28rem);
+  fill: var(--color-night);
+  stroke: var(--color-night);
+}
+
+.palmLeft {
+  left: 2%;
+}
+
+.palmRight {
+  right: 3%;
+  height: min(40vh, 22rem);
+}
+
+.mirrored {
+  transform: scaleX(-1);
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 2px, var(--scanline-color) 2px 3px);
+  pointer-events: none;
+}

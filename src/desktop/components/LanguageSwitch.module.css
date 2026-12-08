@@ -1,0 +1,28 @@
+/* Always drawn on its own dark plate, so it reads the same on any surface. */
+.switch {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--surface-dark);
+  border: var(--border-width) solid var(--text-on-dark);
+}
+
+.option {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  border: 0;
+  background: transparent;
+  color: var(--text-on-dark);
+  font-family: var(--font-display);
+  font-size: var(--font-size-title);
+  cursor: pointer;
+}
+
+.option[aria-pressed='true'] {
+  background: var(--selected-surface);
+  color: var(--selected-text);
+}
+
+.option:focus-visible {
+  outline-color: var(--focus-on-dark);
+  outline-offset: -4px;
+}

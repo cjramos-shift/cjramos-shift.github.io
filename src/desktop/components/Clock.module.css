@@ -1,0 +1,6 @@
+.clock {
+  font-family: var(--font-display);
+  font-size: var(--font-size-title);
+  color: var(--text-on-dark);
+  padding-inline: var(--space-3);
+}

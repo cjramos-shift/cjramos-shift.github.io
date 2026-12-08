@@ -1,0 +1,30 @@
+.button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.face {
+  display: grid;
+  place-items: center;
+  width: var(--titlebar-button-face);
+  height: var(--titlebar-button-face);
+  background: var(--control-surface);
+  color: var(--control-text);
+  border: var(--border-strong);
+}
+
+.button:hover .face {
+  background: var(--selected-surface);
+}
+
+.button:focus-visible {
+  outline-color: var(--focus-on-dark);
+  outline-offset: -2px;
+}

@@ -1,0 +1,33 @@
+.icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: var(--launcher-width);
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-1);
+  border: var(--border-width) solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Text on the wallpaper always sits on a solid dark label (§6.4). */
+.label {
+  padding: 0 var(--space-1);
+  background: var(--surface-dark);
+  color: var(--text-on-dark);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-min);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.icon:hover,
+.icon:focus-visible {
+  background: var(--surface-dark);
+  border-color: var(--focus-on-dark);
+}
+
+.icon:focus-visible {
+  outline-color: var(--focus-on-dark);
+}

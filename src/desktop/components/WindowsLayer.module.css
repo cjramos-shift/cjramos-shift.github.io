@@ -1,0 +1,8 @@
+/* Takes the workspace space beside the icons; windows are positioned inside it. */
+.layer {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  pointer-events: none;
+}

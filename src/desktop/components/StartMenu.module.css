@@ -1,0 +1,90 @@
+.container {
+  position: relative;
+  height: 100%;
+}
+
+.startButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 100%;
+  min-height: var(--touch-target-min);
+  padding-inline: var(--space-3);
+  border: var(--border-width) solid var(--text-on-dark);
+  background: var(--color-violet);
+  color: var(--text-on-dark);
+  font-family: var(--font-display);
+  font-size: var(--font-size-title);
+  cursor: pointer;
+}
+
+.startButton[aria-expanded='true'] {
+  background: var(--selected-surface);
+  color: var(--selected-text);
+}
+
+.startButton:focus-visible {
+  outline-color: var(--focus-on-dark);
+  outline-offset: 2px;
+}
+
+.menu {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: 0;
+  z-index: var(--layer-start-menu);
+  display: flex;
+  width: var(--start-menu-width);
+  background: var(--surface-window);
+  border: var(--border-strong);
+  box-shadow: var(--shadow-solid);
+}
+
+/* Vertical brand band, as on classic desktop start menus. */
+.brandStrip {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: var(--space-2) var(--space-1);
+  background: var(--color-violet);
+  color: var(--text-on-dark);
+  font-family: var(--font-display);
+  font-size: var(--font-size-heading);
+}
+
+.sections {
+  flex: 1;
+  padding: var(--space-3);
+}
+
+.heading {
+  margin-block: var(--space-2) var(--space-1);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-min);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.programs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.program {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding-inline: var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: start;
+  cursor: pointer;
+}
+
+.program:hover {
+  background: var(--color-pink-soft);
+}

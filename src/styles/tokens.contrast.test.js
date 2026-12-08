@@ -1,6 +1,9 @@
-// @vitest-environment node
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+
+// Vitest runs from the project root; jsdom's URL class cannot be used with node:fs.
+const tokensCss = readFileSync(join(process.cwd(), 'src', 'styles', 'tokens.css'), 'utf8');
 
 const TEXT_MINIMUM = 4.5;
 const NON_TEXT_MINIMUM = 3;
@@ -28,6 +31,11 @@ const semanticRolePairs = [
   { foreground: 'text-on-dark', background: 'surface-dark', minimum: TEXT_MINIMUM },
   { foreground: 'focus-on-light', background: 'surface-window', minimum: NON_TEXT_MINIMUM },
   { foreground: 'focus-on-dark', background: 'surface-dark', minimum: NON_TEXT_MINIMUM },
+  { foreground: 'titlebar-text', background: 'titlebar-background-inactive', minimum: TEXT_MINIMUM },
+  { foreground: 'focus-on-dark', background: 'titlebar-background', minimum: NON_TEXT_MINIMUM },
+  { foreground: 'focus-on-dark', background: 'titlebar-background-inactive', minimum: NON_TEXT_MINIMUM },
+  { foreground: 'control-text', background: 'control-surface', minimum: TEXT_MINIMUM },
+  { foreground: 'selected-text', background: 'selected-surface', minimum: TEXT_MINIMUM },
 ];
 
 const forbiddenPairs = [
@@ -36,8 +44,6 @@ const forbiddenPairs = [
   { foreground: 'cyan', background: 'lavender', minimum: NON_TEXT_MINIMUM },
   { foreground: 'amber', background: 'lavender', minimum: NON_TEXT_MINIMUM },
 ];
-
-const tokensCss = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8');
 
 function readPalette() {
   const palette = {};
